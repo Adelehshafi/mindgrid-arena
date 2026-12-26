@@ -1,0 +1,140 @@
+const I18N = {
+  // [English, Persian]
+  title:['MindGrid Arena | Brain games with a real rating','مایندگرید | بازی فکری آنلاین با امتیاز واقعی'],
+  brand:['MindGrid','مایندگرید'],
+  skip:['Skip to content','رفتن به محتوای اصلی'],
+  navPlay:['Play','بازی'],navBoard:['Leaderboard','جدول برترین‌ها'],navBoardS:['Ranks','برترین‌ها'],navPro:['Profile','پروفایل'],
+  search:['Search commands','جستجوی دستورها'],
+  sound:['Sound','صدا'],theme:['Dark theme','حالت تیره'],lang:['Language','زبان'],tour:['Guided tour','راهنمای شروع'],inspector:['Open system and security inspector','باز کردن بازرس سیستم و امنیت'],
+  on:['On','روشن'],off:['Off','خاموش'],close:['Close','بستن'],cancel:['Cancel','انصراف'],back:['Back','بازگشت'],next:['Next','بعدی'],home:['All games','همهٔ بازی‌ها'],
+  footer:['Playable demo. Opponents, leaderboard players and API responses are simulated in your browser. Nothing you do here leaves this device.','نسخهٔ نمایشی قابل بازی. حریف‌ها، بازیکنان جدول و پاسخ‌های سرور داخل مرورگر شما شبیه‌سازی می‌شوند و هیچ اطلاعاتی از این دستگاه خارج نمی‌شود.'],
+
+  heroT:['Short brain games. A rating you can trust.','بازی فکری کوتاه، امتیازی که می‌شود به آن اعتماد کرد.'],
+  heroP:['Train memory, speed and focus in rounds of about a minute. Then take the same skills into ranked matches, where every score is checked before it counts.','در دورهای حدود یک دقیقه‌ای حافظه، سرعت و تمرکزتان را محک بزنید. بعد با همان مهارت‌ها وارد رقابت دونفره شوید؛ جایی که هر امتیاز پیش از ثبت بررسی می‌شود.'],
+  playDaily:["Play today's challenge",'شروع چالش امروز'],findMatch:['Find a ranked match','پیدا کردن حریف'],
+  warm0:['Warm up: remember which tiles light up.','دست‌گرمی: یادتان بماند کدام خانه‌ها روشن می‌شوند.'],warm1:['Watch…','نگاه کنید…'],warm2:['Now tap them.','حالا همان خانه‌ها را بزنید.'],
+  warmOk:['Exactly right. Ready for a bigger grid?','دقیقاً درست بود. آمادهٔ جدول بزرگ‌تر هستید؟'],warmNo:['Close. The gold tiles were the pattern.','نزدیک بود. الگوی درست خانه‌های طلایی است.'],
+  warmGo:['Show tiles','نشانم بده'],again:['Try again','دوباره'],
+  chooseT:['Choose a game','یک بازی انتخاب کنید'],
+  best:['Your best','بهترین امتیاز شما'],notPlayed:['Not played yet','هنوز بازی نکرده‌اید'],
+  ladderT:['Where your rating puts you','جایگاه شما در نردبان رتبه'],ladderP:['Only ranked duels move your rating.','رتبهٔ شما فقط با رقابت دونفره تغییر می‌کند.'],
+
+  pattern:['Pattern Matrix','ماتریس الگو'],speed:['Speed Logic','منطق سریع'],shift:['Rule Shift','تغییر قانون'],daily:['Daily Challenge','چالش روزانه'],duel:['Ranked Duel','رقابت دونفره'],
+  patternD:['Tiles light up one by one. Rebuild the pattern before time runs out.','خانه‌ها یکی‌یکی روشن می‌شوند. قبل از تمام شدن وقت همان الگو را بسازید.'],
+  speedD:['Sixty seconds of quick sums, missing operators and comparisons.','شصت ثانیه محاسبهٔ سریع، عملگر گمشده و مقایسهٔ عددها.'],
+  shiftD:['Match colour, meaning or shape. The rule changes while you play.','رنگ، معنی یا شکل را تطبیق دهید؛ قانون وسط بازی عوض می‌شود.'],
+  dailyD:['One mixed puzzle a day, identical for every player in the world. It resets at midnight UTC.','هر روز یک معمای ترکیبی، یکسان برای همهٔ بازیکن‌های دنیا. ساعت صفر به وقت جهانی عوض می‌شود.'],
+  duelD:['Forty-five seconds against an opponent close to your rating. The winner takes the points.','چهل‌وپنج ثانیه رقابت با حریفی نزدیک به رتبهٔ شما. برنده امتیاز می‌گیرد.'],
+  trainsM:['Memory','حافظه'],trainsS:['Speed','سرعت'],trainsF:['Focus','تمرکز'],trainsC:['Consistency','ثبات'],
+  streakDays:['Daily streak: {n}','روزهای پیاپی: {n}'],dailyDone:["Today's score: {n}",'امتیاز امروز: {n}'],practice:['Replay for practice','تکرار برای تمرین'],
+
+  rulesPattern:[['Watch the tiles, then tap the same ones.','Tapping them in the order shown earns a bonus.','Three mistakes end the game.'],['خانه‌های روشن را ببینید و بعد همان‌ها را بزنید.','اگر به همان ترتیب بزنید امتیاز اضافه می‌گیرید.','با سه اشتباه بازی تمام می‌شود.']],
+  rulesSpeed:[['Pick the correct answer as fast as you can.','Right answers in a row raise your multiplier.','Questions get harder when you do well.'],['جواب درست را هرچه سریع‌تر انتخاب کنید.','جواب‌های درست پشت سر هم ضریب امتیاز را بالا می‌برند.','هرچه بهتر باشید سوال‌ها سخت‌تر می‌شوند.']],
+  rulesShift:[['Read the rule at the top before you answer.','Pick the card that matches the picture under that rule.','Rushed wrong answers cost more points.'],['قبل از جواب دادن، قانون بالای صفحه را بخوانید.','کارتی را بزنید که طبق همان قانون با تصویر جور است.','جواب غلطِ عجولانه امتیاز بیشتری کم می‌کند.']],
+  rulesDaily:[['Three patterns, ten sums and ten rule shifts.','Your first attempt of the day is the one that counts.','Share your result without spoiling the puzzle.'],['سه الگو، ده محاسبه و ده تغییر قانون.','فقط اولین تلاش هر روز ثبت می‌شود.','نتیجه را بدون لو رفتن معما با دوستانتان به اشتراک بگذارید.']],
+  rulesDuel:[['Both players get the same kind of puzzle for 45 seconds.','The higher verified score wins.','Beating a stronger opponent earns more rating.'],['هر دو بازیکن ۴۵ ثانیه یک نوع معما حل می‌کنند.','امتیاز تاییدشدهٔ بالاتر برنده است.','برد مقابل حریف قوی‌تر رتبهٔ بیشتری می‌دهد.']],
+  keysPattern:['Keyboard: arrow keys to move, Enter to choose, 1–9 on the 3×3 grid.','صفحه‌کلید: جهت‌ها برای حرکت، Enter برای انتخاب، اعداد ۱ تا ۹ در جدول ۳ در ۳.'],
+  keysOpts:['Keyboard: press 1–4 to answer.','صفحه‌کلید: برای جواب دادن ۱ تا ۴ را بزنید.'],
+  start:['Start','شروع'],leave:['Leave game','خروج از بازی'],paused:['Paused','بازی متوقف شد'],pausedP:['The clock stopped when you left this tab.','وقتی از این صفحه خارج شدید زمان هم ایستاد.'],resume:['Resume','ادامهٔ بازی'],
+  score:['Score','امتیاز'],level:['Level {n}','مرحلهٔ {n}'],sec:['{n}s','{n} ثانیه'],secLeft:['{n} seconds left','{n} ثانیه مانده'],lives:['{n} lives left','{n} فرصت باقی مانده'],
+  watch:['Watch the order','به ترتیب نگاه کنید'],recall:['Your turn: {n} tiles','نوبت شما: {n} خانه'],goodOrder:['Perfect order','ترتیب کامل'],good:['Correct','درست'],wrong:['Not that one','این نبود'],timeUp:['Time ran out','وقت تمام شد'],tileN:['Tile {r}, {c}','خانهٔ ردیف {r} ستون {c}'],
+  stageOf:['Part {n} of 3','بخش {n} از ۳'],
+  ruleColor:['Match colour','رنگ را تطبیق بده'],ruleMeaning:['Match meaning','معنی کلمه را تطبیق بده'],ruleShape:['Match shape','شکل را تطبیق بده'],
+  blue:['Blue','آبی'],yellow:['Yellow','زرد'],red:['Red','قرمز'],green:['Green','سبز'],
+  circle:['circle','دایره'],square:['square','مربع'],triangle:['triangle','مثلث'],star:['star','ستاره'],
+  stimA:['A {c} {s} with the word {w}','{s} {c} با کلمهٔ {w}'],
+
+  searching:['Looking for someone near {n}…','در حال پیدا کردن حریفی نزدیک رتبهٔ {n}…'],found:['Opponent found','حریف پیدا شد'],sim:['Simulated','شبیه‌سازی‌شده'],you:['You','شما'],
+  win:['You won','شما بردید'],loss:['You lost this one','این دست را باختید'],draw:['Draw','مساوی'],rematch:['Rematch','بازی دوباره'],
+  eloNew:['New rating: {n}','رتبهٔ جدید: {n}'],eloWhy:['E is your expected result, S the actual one, and K sets how far one match can move you.','E نتیجهٔ مورد انتظار، S نتیجهٔ واقعی و K سقف تغییر رتبه در هر بازی است.'],
+  rankUp:['You reached {t}!','به رده {t} رسیدید!'],
+
+  resDone:['Round complete','پایان بازی'],accuracy:['Accuracy','دقت'],avgRt:['Average time','میانگین زمان'],bestStreak:['Best streak','بهترین زنجیره'],answers:['Answers','تعداد جواب'],ms:['{n} ms','{n} ms'],
+  bBase:['Correct answers','جواب‌های درست'],bSpeed:['Speed bonus','پاداش سرعت'],bStreak:['Streak bonus','پاداش زنجیره'],bOrder:['Order bonus','پاداش ترتیب'],bSwitch:['Rule change bonus','پاداش تغییر قانون'],bPerfect:['Zero mistakes','بدون اشتباه'],bPenalty:['Mistakes','اشتباه‌ها'],bTotal:['Total','مجموع'],
+  switchCost:['Rule changes slowed you by {n} ms per answer.','تغییر قانون هر جواب شما را {n} میلی‌ثانیه کندتر کرد.'],switchNone:['Rule changes did not slow you down.','تغییر قانون شما را کند نکرد.'],
+  verified:['Server-verified','تایید سرور'],flagged:['Flagged','مشکوک'],checking:['Checking score…','در حال بررسی امتیاز…'],sample:['Sample','نمونه'],
+  verifiedP:['The demo server replayed {n} answers and reached the same score.','سرور نمایشی {n} جواب را دوباره محاسبه کرد و به همین امتیاز رسید.'],
+  newBest:['New personal best','رکورد جدید شما'],playAgain:['Play again','دوباره بازی کن'],seeRank:['See my rank','رتبهٔ من در جدول'],
+  share:['Copy result to share','کپی نتیجه برای اشتراک'],copied:['Result copied. Paste it anywhere.','نتیجه کپی شد؛ هرجا خواستید بفرستید.'],copyFail:['Copying is blocked here. Select the text above instead.','کپی خودکار اینجا مجاز نیست؛ متن بالا را دستی انتخاب کنید.'],
+  noAnswers:['No answers this round, so there is nothing to submit.','در این دور جوابی ندادید، پس امتیازی ثبت نشد.'],
+
+  boardT:['Leaderboard','جدول برترین‌ها'],boardP:['Simulated players, plus your own best verified score.','بازیکنان شبیه‌سازی‌شده، به همراه بهترین امتیاز تاییدشدهٔ خودتان.'],
+  fMode:['Game','بازی'],fTime:['Period','بازه'],fRegion:['Region','منطقه'],fSearch:['Search player','جستجوی بازیکن'],all:['All','همه'],tDay:['Today','امروز'],tWeek:['This week','این هفته'],tAll:['All time','از ابتدا'],
+  EU:['Europe','اروپا'],NA:['North America','آمریکای شمالی'],ME:['Middle East','خاورمیانه'],AP:['Asia Pacific','آسیا و اقیانوسیه'],LA:['Latin America','آمریکای لاتین'],
+  tie:['Ties are settled by','امتیاز برابر به این ترتیب مشخص می‌شود'],tieOrder:[['Score','Accuracy','Average time','Earliest submission'],['امتیاز','دقت','میانگین زمان','زمان ثبت زودتر']],
+  thRank:['Rank','رتبه'],thPlayer:['Player','بازیکن'],thWhen:['Submitted','زمان ثبت'],thStatus:['Check','بررسی'],
+  ago:['{n} h ago','{n} ساعت پیش'],agoD:['{n} d ago','{n} روز پیش'],now:['Just now','همین حالا'],held:['Held','نگه‌داشته'],
+  noRows:['No player matches these filters.','بازیکنی با این فیلترها پیدا نشد.'],clear:['Clear filters','پاک کردن فیلترها'],
+  noMine:['Play {g} to appear on this board.','برای حضور در این جدول، {g} را بازی کنید.'],anyGame:['any game','یکی از بازی‌ها'],
+
+  proT:['Your profile','پروفایل شما'],rating:['Rating','رتبه'],toNext:['{n} points to {t}','{n} امتیاز تا {t}'],topTier:['Highest tier reached','در بالاترین رده هستید'],
+  radarT:['Skill profile','نمودار مهارت‌ها'],radarEmpty:['Play Pattern Matrix, Speed Logic and Rule Shift to draw your profile.','برای کامل شدن نمودار، هر سه بازی را امتحان کنید.'],
+  sparkT:['Last 10 matches','۱۰ بازی اخیر'],sparkTip:['Tap a point to see the match.','روی هر نقطه بزنید تا جزئیات بازی را ببینید.'],
+  histT:['Match history','تاریخچهٔ بازی‌ها'],thDate:['Date','تاریخ'],thElo:['Rating change','تغییر رتبه'],
+  histEmpty:['Your matches will appear here.','بازی‌های شما اینجا نمایش داده می‌شود.'],sampleNote:['Rows marked Sample are example data. Reset clears them.','ردیف‌های «نمونه» داده‌های آزمایشی‌اند و با بازنشانی پاک می‌شوند.'],
+  expCsv:['Export CSV','خروجی CSV'],expJson:['Export JSON','خروجی JSON'],reset:['Reset demo data','بازنشانی داده‌ها'],resetQ:['Reset all demo data?','همهٔ داده‌ها پاک شود؟'],resetP:['This removes your matches, rating, streak and achievements from this browser. It cannot be undone.','بازی‌ها، رتبه، روزهای پیاپی و دستاوردهای شما از این مرورگر پاک می‌شود و قابل بازگشت نیست.'],resetDone:['Demo data reset.','داده‌ها بازنشانی شد.'],exported:['File saved: {f}','فایل ذخیره شد: {f}'],
+  achT:['Achievements','دستاوردها'],unlocked:['Achievement unlocked: {t}','دستاورد جدید: {t}'],
+  a_win:['First win','اولین برد'],a_winD:['Win a ranked match','در یک رقابت دونفره برنده شوید'],
+  a_streak:['Five in a row','پنج پشت سر هم'],a_streakD:['Reach a 5× answer streak','پنج جواب درست پیاپی بدهید'],
+  a_reflex:['Fast reflex','واکنش سریع'],a_reflexD:['Average under 600 ms with 80% accuracy','میانگین زیر ۶۰۰ میلی‌ثانیه با دقت ۸۰٪'],
+  a_daily:['Daily devotee','همراه هرروزه'],a_dailyD:['Finish 3 daily challenges in a row','سه روز پیاپی چالش روزانه را تمام کنید'],
+  a_matrix:['Zero-error matrix','ماتریس بی‌نقص'],a_matrixD:['Clear 5 patterns without a mistake','پنج الگو را بدون اشتباه کامل کنید'],
+  a_tester:['Integrity tester','آزمونگر امنیت'],a_testerD:['Run all five server tests','هر پنج آزمون سرور را اجرا کنید'],
+  setT:['Settings','تنظیمات'],handle:['Player name','نام بازیکن'],save:['Save','ذخیره'],saved:['Name saved.','نام ذخیره شد.'],badName:['Use 2 to 18 letters, numbers, spaces, dots or dashes.','نام باید ۲ تا ۱۸ حرف باشد: حروف، عدد، فاصله، نقطه یا خط تیره.'],motion:['Reduced motion','کاهش حرکت'],motionP:['Follows your device setting','از تنظیمات دستگاه شما پیروی می‌کند'],replay:['Replay','نمایش دوباره'],
+
+  palPh:['Type a command…','دستور را بنویسید…'],palNone:['No command found.','دستوری پیدا نشد.'],goTo:['Go to {t}','رفتن به {t}'],playX:['Play {t}','بازی {t}'],toggleTheme:['Switch light or dark theme','تغییر حالت روشن و تیره'],toggleSound:['Turn sound on or off','روشن یا خاموش کردن صدا'],toggleLang:['نمایش فارسی','Switch to English'],openArch:['Open architecture blueprint','مشاهدهٔ معماری و نقشهٔ اجرا'],openInsp:['Open inspector','باز کردن بازرس سیستم'],
+
+  tour1T:['Pick a game','یک بازی انتخاب کنید'],tour1:['Start with the Daily Challenge. It mixes all three games and takes about two minutes.','با چالش روزانه شروع کنید؛ ترکیبی از هر سه بازی است و حدود دو دقیقه طول می‌کشد.'],
+  tour2T:['Play for rating','برای رتبه بازی کنید'],tour2:['A ranked match pairs you with a simulated opponent. You see exactly how the result changes your rating.','در رقابت دونفره با حریفی شبیه‌سازی‌شده روبه‌رو می‌شوید و دقیقاً می‌بینید نتیجه چطور رتبه‌تان را تغییر می‌دهد.'],
+  tour3T:['See your progress','پیشرفتتان را ببینید'],tour3:['The profile shows your skills, recent matches and streak. The leaderboard shows where you stand.','پروفایل مهارت‌ها، بازی‌های اخیر و روزهای پیاپی را نشان می‌دهد و جدول، جایگاه شما را.'],
+  tour4T:['Look behind the scenes','پشت صحنه را ببینید'],tour4:['The Inspector logs every server call. Try to cheat, watch it get blocked, then read the Web, Flutter and Unity plan.','بازرس، همهٔ درخواست‌های سرور را ثبت می‌کند. تقلب را امتحان کنید، ببینید چطور رد می‌شود و بعد مقایسهٔ وب، فلاتر و یونیتی را بخوانید.'],
+  tourSkip:['Skip','رد کردن'],tourEnd:['Finish','پایان'],tourN:['{n} of 4','{n} از ۴'],
+
+  inT:['System and security','سیستم و امنیت'],inTabs:[['API and anti-cheat','Security diff','Checklist','Architecture'],['API و ضدتقلب','مقایسهٔ امنیتی','چک‌لیست','معماری و اجرا']],
+  inP:['A small server runs inside this page. It signs matches, replays your answers and rejects anything that does not add up. The buttons send it real bad requests.','یک سرور کوچک داخل همین صفحه اجرا می‌شود؛ بازی‌ها را امضا می‌کند، جواب‌ها را دوباره حساب می‌کند و هر چیز نادرست را رد می‌کند. این دکمه‌ها واقعاً درخواست خراب به آن می‌فرستند.'],
+  s409:['Replay attack','ارسال دوبارهٔ امتیاز'],s422:['Forged score','امتیاز جعلی'],s429:['Request flood','سیل درخواست'],s401:['Expired session','نشست منقضی'],s503:['Leaderboard outage','قطعی جدول برترین‌ها'],
+  m409:['Blocked. This match was already submitted.','رد شد. این بازی قبلاً ثبت شده است.'],m422:['Rejected. The replayed score did not match.','رد شد. امتیاز بازمحاسبه‌شده با ادعا یکی نبود.'],m429:['Slowed down. Too many submissions; retry in 30 seconds.','متوقف شد. درخواست زیاد بود؛ ۳۰ ثانیه بعد دوباره.'],m401:['Refused. The session token has expired.','پذیرفته نشد. نشست منقضی شده است.'],m503:['Live board is down. Showing the saved copy instead.','جدول زنده در دسترس نیست؛ نسخهٔ ذخیره‌شده نمایش داده می‌شود.'],
+  logT:['Request log','گزارش درخواست‌ها'],logEmpty:['Play a game or run a test to see requests.','یک بازی یا آزمون اجرا کنید تا درخواست‌ها را ببینید.'],clearLog:['Clear log','پاک کردن گزارش'],
+  diffA:['Trusting the client versus checking the match','اعتماد به کاربر در برابر بررسی بازی'],diffAP:['On the left, anyone can post any score. On the right, the server rebuilds the score from the recorded answers.','در کد اول هر کسی می‌تواند هر امتیازی بفرستد. در کد دوم سرور امتیاز را از روی جواب‌های ثبت‌شده دوباره می‌سازد.'],
+  diffB:['Rendering player names','نمایش نام بازیکن‌ها'],diffBP:['A player name can contain code. Text nodes never run it.','نام بازیکن می‌تواند حاوی کد مخرب باشد؛ متن ساده هرگز اجرا نمی‌شود.'],
+  inDemo:['In this demo','در این نمونه'],inProd:['In production','نسخهٔ نهایی'],
+  archT:['Which technology fits your game?','کدام فناوری برای بازی شما مناسب است؟'],archP:['For a brain game with scores, live matches and store releases, Flutter is the best starting point. Choose Unity only if the game needs 3D or physics.','برای بازی فکری با امتیازدهی، رقابت آنلاین و انتشار در کافه‌بازار و مایکت، فلاتر بهترین نقطهٔ شروع است. یونیتی وقتی لازم می‌شود که بازی سه‌بعدی باشد یا فیزیک داشته باشد.'],
+  stackT:['Recommended backend','بک‌اند پیشنهادی'],stackA:['Client connects to an API gateway and WebSocket server, then an authoritative game engine, which writes to PostgreSQL and Redis.','کاربر به درگاه API و سرور WebSocket وصل می‌شود، سپس موتور بازی مرجع که در PostgreSQL و Redis ذخیره می‌کند.'],
+  roadT:['Delivery plan','برنامهٔ اجرا']
+};
+
+const FIT = {
+  en:{cols:['','Web / PWA','Flutter','Unity'],rows:[
+    ['Best for','Instant play from a link','Phone apps in the stores','3D worlds, physics, shaders'],
+    ['Technology','HTML5, React, TypeScript','Dart, one codebase','C#, 2D and 3D engine'],
+    ['Reaches','Any browser','Android, iOS, web','Android, iOS, desktop'],
+    ['Time to first release','Fastest','Fast','Slower'],
+    ['App size','No install','Small to medium','Largest'],
+    ['Brain game fit','Very good','Best','Only for heavy graphics']]},
+  fa:{cols:['','وب / PWA','فلاتر','یونیتی'],rows:[
+    ['مناسب برای','بازی فوری با یک لینک','اپلیکیشن موبایل در فروشگاه‌ها','دنیای سه‌بعدی، فیزیک و جلوه‌های سنگین'],
+    ['فناوری','HTML5، React، TypeScript','Dart با یک کد مشترک','C#‎ و موتور دو‌بعدی و سه‌بعدی'],
+    ['قابل اجرا روی','هر مرورگر','اندروید، iOS، وب','اندروید، iOS، دسکتاپ'],
+    ['زمان تا اولین انتشار','سریع‌ترین','سریع','کندتر'],
+    ['حجم برنامه','بدون نصب','کم تا متوسط','بیشترین'],
+    ['تناسب با بازی فکری','خیلی خوب','بهترین','فقط برای گرافیک سنگین']]}
+};
+const ROAD = {
+  en:[['Days 1–14','Core game and anti-cheat','Approved design, rules and scoring, playable app, signed matches, server-side score replay.'],
+      ['Days 15–23','Live 1v1 and leaderboards','WebSocket matches, rating, daily challenge, leaderboards, friend invites.'],
+      ['Days 24–30','Admin, analytics and release','Admin panel for questions, players and reports, testing on real phones, store packages, full source code.']],
+  fa:[['روز ۱ تا ۱۴','هستهٔ بازی و ضدتقلب','تایید طرح، قوانین و امتیازدهی، اپلیکیشن قابل بازی، امضای بازی‌ها و محاسبهٔ دوبارهٔ امتیاز در سرور.'],
+      ['روز ۱۵ تا ۲۳','رقابت آنلاین و جدول برترین‌ها','بازی دونفرهٔ زنده، رتبه، چالش روزانه، جدول‌ها و دعوت دوستان.'],
+      ['روز ۲۴ تا ۳۰','پنل مدیریت، گزارش و انتشار','پنل سوال‌ها، کاربران و گزارش‌ها، تست روی گوشی واقعی، نسخهٔ فروشگاه‌ها و تحویل کامل سورس.']]
+};
+// 1 = running in this demo, 0 = part of the production build
+const CHECKS = {
+  en:[['Anti-cheat and score integrity',[['Signed match token for every game',1],['Server replays every answer and recomputes the score',1],['Answers faster than 80 ms are rejected',1],['Each match can be submitted once',1],['HMAC keys stored and rotated on the server',0]]],
+      ['API security (OWASP)',[['Rate limit with Retry-After',1],['Expired tokens refused',1],['Strict input checks on every request',1],['Player names shown as plain text only',1],['JWT rotation and parameterized SQL',0],['CSP and X-Frame-Options sent as HTTP headers',0]]],
+      ['Performance',[['One file, no framework, nothing to install',1],['Animation uses transform only where it repeats',1],['Redis Sorted Sets: O(log N) rank lookups',0]]],
+      ['Accessibility and privacy',[['Full keyboard play and visible focus',1],['Text contrast of at least 4.5:1 in both themes',1],['Reduced motion respected',1],['No trackers, no cookies',1]]]],
+  fa:[['ضدتقلب و درستی امتیاز',[['توکن امضاشده برای هر بازی',1],['سرور همهٔ جواب‌ها را دوباره حساب می‌کند',1],['جواب سریع‌تر از ۸۰ میلی‌ثانیه رد می‌شود',1],['هر بازی فقط یک بار ثبت می‌شود',1],['نگهداری و تعویض کلیدهای HMAC در سرور',0]]],
+      ['امنیت API بر اساس OWASP',[['محدودیت تعداد درخواست با Retry-After',1],['رد کردن توکن منقضی',1],['بررسی دقیق ورودی هر درخواست',1],['نمایش نام بازیکن فقط به صورت متن ساده',1],['تعویض دوره‌ای JWT و کوئری پارامتری',0],['ارسال CSP و X-Frame-Options در هدر HTTP',0]]],
+      ['سرعت و کارایی',[['یک فایل، بدون فریم‌ورک و بدون نصب',1],['انیمیشن‌های تکراری فقط با transform',1],['پیدا کردن رتبه با Redis Sorted Set در O(log N)',0]]],
+      ['دسترس‌پذیری و حریم خصوصی',[['بازی کامل با صفحه‌کلید و فوکوس قابل دیدن',1],['کنتراست متن دست‌کم ۴٫۵ به ۱ در هر دو حالت',1],['رعایت تنظیم کاهش حرکت',1],['بدون ردیاب و بدون کوکی',1]]]]
+};
