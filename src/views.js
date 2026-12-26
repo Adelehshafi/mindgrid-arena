@@ -66,13 +66,13 @@ function warmup() {
 }
 
 function viewHome() {
-  const d = today(), tr = tierOf(S.elo), wk = [...Array(7).keys()].map(i => dayShift(i - 6)), DN = fa() ? 'ی د س چ پ ج ش'.split(' ') : 'S M T W T F S'.split(' ');
+  const d = today(), tr = tierOf(S.elo), now = new Date(), wk = [...Array(7).keys()].map(i => dayShift(i - (now.getUTCDay() + (fa() ? 1 : 0)) % 7)), DN = fa() ? 'ی د س چ پ ج ش'.split(' ') : 'S M T W T F S'.split(' ');
   const next = POOL[hash32(utcDay()) % 30][0];
   setView(h('div', { class: 'wrap' },
     h('section', { class: 'hero' }, h('div', {}, h('h1', { class: 'd1' }, t('heroT')), h('p', { class: 'lead' }, t('heroP')), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => go('daily') }, t('playDaily')), h('button', { class: 'btn', onclick: () => go('duel') }, t('findMatch')))), warmup()),
     h('section', { class: 'band', id: 'games' }, h('h2', { class: 'd2' }, t('chooseT')), h('div', { class: 'play-grid' },
       h('article', { class: 'card feature daily', id: 't-daily' }, h('h3', { class: 'd3' }, t('daily')), h('p', {}, t('dailyD')),
-        h('div', { class: 'week', role: 'img', 'aria-label': t('streakDays', { n: fmt(liveStreak()) }) }, wk.map((x, i) => h('span', { class: (S.daily.days[x] ? 'done ' : '') + (i === 6 ? 'today' : '') }, DN[new Date(x + 'T00:00Z').getUTCDay()]))),
+        h('div', { class: 'week', role: 'img', 'aria-label': t('streakDays', { n: fmt(liveStreak()) }) }, wk.map((x, i) => h('span', { class: (S.daily.days[x] ? 'done ' : '') + (x === utcDay() ? 'today' : '') }, DN[new Date(x + 'T00:00Z').getUTCDay()]))),
         h('p', { class: 'num' }, d ? t('dailyDone', { n: fmt(d.score) }) + ' ' : '', t('streakDays', { n: fmt(liveStreak()) })), h('button', { class: 'btn', onclick: () => go('daily') }, t(d ? 'practice' : 'playDaily'))),
       h('article', { class: 'card feature', id: 't-duel' }, h('h3', { class: 'd3' }, t('duel')), h('p', { class: 'muted' }, t('duelD')),
         h('div', { class: 'versus' }, avatar(S.handle, 54), h('div', {}, h('b', {}, S.handle), h('span', { class: 'muted num' }, `${tierName(tr)} `, N(fmt(S.elo)))), h('span', { class: 'vs' }, fa() ? 'با' : 'vs'), avatar(next, 54)), h('button', { class: 'btn primary', onclick: () => go('duel') }, t('findMatch'))),
@@ -102,7 +102,7 @@ const ago = ts => { const x = Math.floor((Date.now() - ts) / 36e5); return x < 1
 
 function viewBoard() {
   const body = h('div'), F = boardF, sel = (k, lab, opts) => h('label', { class: 'field' }, t(lab), h('select', { onchange: e => { F[k] = e.target.value; draw(true); } }, opts.map(([v, x]) => h('option', { value: v, selected: F[k] === v }, x))));
-  const inp = h('input', { type: 'search', value: F.q, maxlength: 30, oninput: e => { F.q = e.target.value; draw(); } });
+  const inp = h('input', { type: 'search', value: F.q, placeholder: t('searchPh'), maxlength: 30, oninput: e => { F.q = e.target.value; draw(); } });
   function draw(fetchIt) {
     if (fetchIt) Srv.board(new URLSearchParams({ mode: F.mode, period: F.time, region: F.region }).toString());
     const all = rankRows(boardRows(F.mode, F.time)), me = all.find(r => r.me), key = F.mode + F.time;
@@ -131,24 +131,28 @@ function skills() {
 }
 function radar() {
   const K = skills(), P = [[0, -1], [1, 0], [0, 1], [-1, 0]], R = 92, pt = (i, v) => `${(P[i][0] * R * v / 100).toFixed(1)},${(P[i][1] * R * v / 100).toFixed(1)}`;
-  const el = svg(`<svg viewBox="-170 -132 340 264" style="width:100%;max-width:430px;margin:auto"><g fill="none" stroke="var(--line)" stroke-width="1.5">${[25, 50, 75, 100].map(v => `<polygon points="${[0, 1, 2, 3].map(i => pt(i, v)).join(' ')}"/>`).join('')}<path d="M0-92V92M-92 0H92"/></g><polygon points="${K.map((k, i) => pt(i, k[1])).join(' ')}" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>${K.map((k, i) => { const [x, y] = pt(i, k[1]).split(','); return `<circle cx="${x}" cy="${y}" r="5" fill="var(--accent)"/>`; }).join('')}</svg>`, K.map(k => `${t(k[0])}: ${fmt(k[1])}`).join(', '));
-  K.forEach(([k, v], i) => { const T = document.createElementNS('http://www.w3.org/2000/svg', 'text'), pos = [[0, -108], [132, -2], [0, 120], [-132, -2]][i]; T.setAttribute('x', pos[0]); T.setAttribute('y', pos[1]); T.setAttribute('text-anchor', 'middle'); T.setAttribute('fill', 'var(--ink)'); T.setAttribute('font-size', '15'); T.setAttribute('font-weight', '650'); T.textContent = `${t(k)} ${fmt(v)}`; el.append(T); });
+  const el = svg(`<svg viewBox="-196 -132 392 264" style="width:100%;max-width:430px;margin:auto"><g fill="none" stroke="var(--line)" stroke-width="1.5">${[25, 50, 75, 100].map(v => `<polygon points="${[0, 1, 2, 3].map(i => pt(i, v)).join(' ')}"/>`).join('')}<path d="M0-92V92M-92 0H92"/></g><polygon points="${K.map((k, i) => pt(i, k[1])).join(' ')}" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>${K.map((k, i) => { const [x, y] = pt(i, k[1]).split(','); return `<circle cx="${x}" cy="${y}" r="5" fill="var(--accent)"/>`; }).join('')}</svg>`, K.map(k => `${t(k[0])}: ${fmt(k[1])}`).join(', '));
+  K.forEach(([k, v], i) => { const T = document.createElementNS('http://www.w3.org/2000/svg', 'text'), pos = [[0, -108], [146, -4], [0, 120], [-146, -4]][i]; T.setAttribute('x', pos[0]); T.setAttribute('y', pos[1]); T.setAttribute('text-anchor', 'middle'); T.setAttribute('fill', 'var(--ink)'); T.setAttribute('font-size', '15'); T.setAttribute('font-weight', '650'); if (i % 2) [t(k), fmt(v)].forEach((s, n) => { const L = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); L.setAttribute('x', pos[0]); if (n) L.setAttribute('dy', 20); L.textContent = s; T.append(L); });
+    else T.textContent = `${t(k)} ${fmt(v)}`;
+    el.append(T); });
   return el;
 }
 let sparkBy = 'elo';
 function spark(H) {
+  const df = new Intl.DateTimeFormat(fa() ? 'fa-IR' : 'en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const W = 640, Ht = 210, a = H.slice(-10), v = a.map(x => sparkBy === 'elo' ? x.elo : x.score), lo = Math.min(...v), hi = Math.max(...v), pad = Math.max((hi - lo) * .18, 8);
   const X = i => a.length < 2 ? W / 2 : 24 + i * (W - 48) / (a.length - 1), Y = n => 20 + (1 - (n - lo + pad) / (hi - lo + 2 * pad)) * (Ht - 40);
   const tip = h('p', { class: 'tip', 'aria-live': 'polite' }, t('sparkTip'));
   const el = svg(`<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;direction:ltr"><path d="M0 ${Y(lo)}H${W}M0 ${Y(hi)}H${W}" stroke="var(--line)" stroke-dasharray="4 6"/><polyline points="${v.map((n, i) => X(i) + ',' + Y(n)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`);
   el.removeAttribute('aria-hidden'); el.setAttribute('role', 'group');
   a.forEach((x, i) => {
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'g'), show = () => { tip.textContent = `${t(x.mode)}، ${t(sparkBy === 'elo' ? 'rating' : 'score')} ${fmt(v[i])}، ${ago(x.ts)}`.replace(/،/g, fa() ? '،' : ','); el.querySelectorAll('.dot').forEach(d => d.setAttribute('r', d.parentNode === c ? 9 : 5.5)); };
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'g'), show = () => { tip.textContent = `${t(x.mode)}، ${t(sparkBy === 'elo' ? 'rating' : 'score')} ${fmt(v[i])}، ${df.format(x.ts)}`.replace(/،/g, fa() ? '،' : ','); el.querySelectorAll('.dot').forEach(d => d.setAttribute('r', d.parentNode === c ? 9 : 5.5)); };
     c.append(...svg(`<svg><circle cx="${X(i)}" cy="${Y(v[i])}" r="24" fill="transparent"/><circle class="dot" cx="${X(i)}" cy="${Y(v[i])}" r="5.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/></svg>`).childNodes);
-    c.setAttribute('tabindex', 0); c.setAttribute('role', 'button'); c.setAttribute('aria-label', `${t(x.mode)} ${fmt(v[i])}`);
+    c.setAttribute('tabindex', 0); c.setAttribute('role', 'button'); c.setAttribute('aria-label', `${t(x.mode)} ${fmt(v[i])}, ${df.format(x.ts)}`);
     ['mouseenter', 'focus', 'click'].forEach(e => c.addEventListener(e, show)); el.append(c);
   });
-  return h('div', {}, el, tip);
+  const mark = (n, k) => h('span', { class: 'num', style: `top:${(Y(n) / Ht * 100).toFixed(1)}%`, title: t(k, { n: fmt(n) }) }, fmt(n));
+  return h('div', {}, h('div', { class: 'chart' }, h('div', { class: 'axis' }, mark(hi, 'axisMax'), hi > lo ? mark(lo, 'axisMin') : null), el), tip);
 }
 const badgeArt = { win: 'M14 12h20v8a10 10 0 01-20 0zM24 30v6M17 37h14', streak: 'M13 33l7-9 5 5 10-15', reflex: 'M26 9L14 27h9l-2 12 13-19h-9z', daily: 'M12 14h24v22H12zM12 21h24M18 10v6M30 10v6', matrix: 'M12 12h10v10H12zM26 12h10v10H26zM12 26h10v10H12zM26 26h10v10H26z', tester: 'M24 9l13 5v9c0 8-6 13-13 16-7-3-13-8-13-16v-9zM18 24l5 5 8-10' };
 
@@ -274,14 +278,14 @@ app.post('/v1/scores/submit', auth, limit(5, '10s'),
 // as harmless text`
 };
 const pre = c => h('pre', { class: 'code', tabindex: 0 }, c);
-function tabDiff() { const pair = (x, y) => h('div', { class: 'diff' }, h('div', { class: 'was' }, h('p', { class: 'cap b' }, 'Before'), pre(x)), h('div', {}, h('p', { class: 'cap a' }, 'After'), pre(y))); return [h('h3', {}, t('diffA')), h('p', { class: 'muted', style: 'margin-block-end:14px' }, t('diffAP')), pair(CODE.a1, CODE.a2), h('h3', {}, t('diffB')), h('p', { class: 'muted', style: 'margin-block-end:14px' }, t('diffBP')), pair(CODE.b1, CODE.b2)]; }
+function tabDiff() { const pair = (x, y) => h('div', { class: 'diff' }, h('div', { class: 'was' }, h('p', { class: 'cap b' }, t('before')), pre(x)), h('div', {}, h('p', { class: 'cap a' }, t('after')), pre(y))); return [h('h3', {}, t('diffA')), h('p', { class: 'muted', style: 'margin-block-end:14px' }, t('diffAP')), pair(CODE.a1, CODE.a2), h('h3', {}, t('diffB')), h('p', { class: 'muted', style: 'margin-block-end:14px' }, t('diffBP')), pair(CODE.b1, CODE.b2)]; }
 function tabCheck() { return CHECKS[S.lang].map(([n, it]) => [h('h3', {}, n), h('ul', { class: 'check' }, it.map(([x, d]) => h('li', {}, icon('check', 18), h('span', {}, x), h('span', { class: 'badge ' + (d ? 'ok' : 'plain') }, t(d ? 'inDemo' : 'inProd')))))]); }
 function tabArch() {
   const F = FIT[S.lang], box = (x, y, w, a, b, c) => `<g><rect x="${x}" y="${y}" width="${w}" height="58" rx="10" fill="var(${c || '--bg'})" stroke="var(--line-strong)" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 25}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${a}</text><text x="${x + w / 2}" y="${y + 43}" text-anchor="middle" font-size="11" fill="var(--muted)">${b}</text></g>`, ar = d => `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah)"/>`;
   return [h('h3', {}, t('archT')), h('p', { class: 'muted', style: 'margin-block-end:14px' }, t('archP')),
     h('div', { class: 'scroll', tabindex: 0, role: 'group', 'aria-label': t('archT') }, h('table', { class: 'fit' }, h('thead', {}, h('tr', {}, F.cols.map((c, i) => h(i ? 'th' : 'td', { class: i === 2 ? 'pick' : '', scope: i ? 'col' : null }, c)))), h('tbody', {}, F.rows.map(r => h('tr', {}, r.map((c, i) => h(i ? 'td' : 'th', { class: i === 2 ? 'pick' : '', scope: i ? null : 'row' }, c))))))),
     h('h3', {}, t('stackT')), h('div', { class: 'scroll ltr', tabindex: 0, role: 'group', 'aria-label': t('stackT') }, svg(`<svg class="arch" viewBox="0 0 700 240"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="var(--accent)"/></marker></defs>${box(4, 91, 124, 'Client', 'Flutter app')}${box(188, 34, 140, 'API Gateway', 'JWT, rate limit')}${box(188, 148, 140, 'WebSocket', 'live 1v1')}${box(388, 91, 134, 'Game Engine', 'Node.js, replay', '--accent-soft')}${box(570, 34, 126, 'PostgreSQL', 'matches, Elo')}${box(570, 148, 126, 'Redis', 'ranks, limits')}${ar('M128 112C158 112 156 63 184 63')}${ar('M128 128C158 128 156 177 184 177')}${ar('M328 63C358 63 356 112 384 112')}${ar('M328 177C358 177 356 128 384 128')}${ar('M522 112C548 112 544 63 566 63')}${ar('M522 128C548 128 544 177 566 177')}</svg>`, t('stackA'))),
-    h('h3', {}, t('roadT')), h('ol', { class: 'road' }, ROAD[S.lang].map(([w, n, p]) => h('li', {}, h('span', { class: 'when' }, w), h('div', {}, h('b', {}, n), h('p', { class: 'muted' }, p)))))];
+    h('h3', {}, t('roadT')), h('ol', { class: 'road' }, ROAD[S.lang].map(([w, n, p]) => h('li', {}, h('span', { class: 'when' }, w), h('div', {}, h('b', {}, n), h('p', { class: 'muted' }, p))))), h('p', { class: 'road-note' }, t('roadNote'))];
 }
 
 /* ---------- guided tour ---------- */
@@ -314,4 +318,4 @@ function startTour() {
 ['pal', 'insp', 'conf'].forEach(id => $('#' + id).addEventListener('click', e => { if (e.target.id === id) { const b = e.target.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) e.target.close(); } }));
 $('#insp-btn').addEventListener('click', () => openInspector());
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const p = $('#pal'); p.open ? p.close() : openPalette(); } });
-{ const w = location.hash.slice(1); nav(VIEWS[w] ? w : 'play'); if (!S.toured && route === 'play') setTimeout(() => { if (route === 'play' && !G && !document.querySelector('dialog[open]')) startTour(); }, 900); }
+{ const w = location.hash.slice(1); nav(VIEWS[w] ? w : 'play'); } // the tour is opt-in: header, footer, profile or Ctrl+K

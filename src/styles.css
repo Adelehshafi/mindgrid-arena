@@ -224,6 +224,9 @@ button.gamerow{cursor:pointer}
 .page-head{padding-block:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin-block-end:16px}
 .field{display:grid;gap:4px;font-size:14px;color:var(--muted);flex:1 1 150px}
+.field select{appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237F8896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center!important;padding-inline-end:42px!important;text-overflow:ellipsis}
+[dir="rtl"] .field select{background-position:left 16px center!important}
+.field ::placeholder{color:var(--muted);opacity:1}
 .field input,.field select{min-height:46px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface);padding:0 12px;color:var(--ink);font-size:16px;width:100%}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
 .tbl th{text-align:start;font-weight:600;font-size:14px;color:var(--muted);padding:12px 10px;border-block-end:1px solid var(--line-strong);white-space:nowrap}
@@ -235,7 +238,7 @@ button.gamerow{cursor:pointer}
 .up{color:var(--accent-ink);font-weight:700}.down{color:var(--bad-ink);font-weight:700}
 .rulebar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted);margin-block:0 14px}
 .rulebar b{color:var(--ink)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;max-width:100%;padding-block-end:8px}
 
 /* profile */
 .pro{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
@@ -256,6 +259,10 @@ button.gamerow{cursor:pointer}
 .sets{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .sets .line{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:12px;border-block-end:1px solid var(--line);min-height:70px}
 .sets input{min-height:44px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--bg);padding:0 12px;width:170px}
+.chart{display:flex;gap:8px;direction:ltr}
+.chart>svg{flex:1;min-width:0}
+.axis{position:relative;flex:none;width:52px;font-size:13px;color:var(--muted)}
+.axis span{position:absolute;right:0;transform:translateY(-50%)}
 .tip{min-height:26px;font-size:14px;color:var(--muted);margin-block-start:8px}
 
 /* dialogs */
@@ -271,12 +278,14 @@ dialog::backdrop{background:rgba(10,13,18,.55)}
 .insp{width:min(760px,100%);height:100dvh;margin:0;margin-inline-start:auto;display:none;flex-direction:column}
 .insp[open]{display:flex;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
-.insp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
-.insp-tabs{display:flex;overflow-x:auto;border-block-end:1px solid var(--line);padding-inline:12px;scrollbar-width:none;flex:none}
-.insp-tabs button{border:0;background:none;min-height:46px;padding:0 12px;font-weight:650;font-size:14px;color:var(--muted);white-space:nowrap}
+.insp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:12px}
+.insp-tabs{display:flex;overflow-x:auto;border-block-end:1px solid var(--line);padding-inline:24px;gap:24px;scrollbar-width:none;flex:none}
+.insp-tabs button{border:0;background:none;min-height:46px;padding:0;font-weight:650;font-size:14px;color:var(--muted);white-space:nowrap}
 .insp-tabs button:focus-visible{outline-offset:-4px}
 .insp-tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
-.insp-body{flex:1;overflow:auto;padding:22px 20px 40px}
+.insp-body{flex:1;min-width:0;overflow:hidden auto;padding:22px 24px 48px}
+.insp-body>*{max-width:100%}
+.insp-body,.scroll,pre.code{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
 .insp-body h3{font-size:17px;margin-block:26px 10px}
 .insp-body h3:first-child{margin-block-start:0}
 .sims{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:14px}
@@ -289,11 +298,11 @@ dialog::backdrop{background:rgba(10,13,18,.55)}
 .log summary .path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .log summary time,.log summary .ms{color:var(--muted);font-size:12px;white-space:nowrap}
 pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-m);padding:16px;margin:0 0 12px;font:400 13px/1.65 var(--mono);overflow:auto;text-align:left;tab-size:2;max-height:420px}
-.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr}
+.diff{display:grid;gap:12px}
 .diff>div{min-width:0}
-.diff .cap{font:600 13px var(--mono);margin-block-end:6px}
+.diff .cap{font-weight:700;font-size:15px;margin-block-end:6px}
 .diff .cap.b{color:var(--bad-ink)}.diff .cap.a{color:var(--accent-ink)}
-.diff pre{border-inline-start:4px solid var(--accent)}
+.diff pre{border-left:4px solid var(--accent);max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .diff .was pre{border-color:var(--bad)}
 .check li{display:flex;gap:10px;padding-block:8px;border-block-end:1px solid var(--line);font-size:15px}
 .check .badge{margin-inline-start:auto;align-self:flex-start}
@@ -303,6 +312,7 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-m
 .fit .pick{background:var(--accent-soft)}
 .road{display:grid;gap:0}
 .road li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding-block:14px;border-block-end:1px solid var(--line)}
+.road-note{margin-block-start:14px;padding:14px 16px;background:var(--gold-soft);color:var(--gold-ink);border-radius:var(--r-m);font-size:15px}
 .road .when{font-weight:750;color:var(--accent-ink)}
 .arch{width:100%;height:auto;min-width:560px;font-family:var(--mono)}
 
@@ -316,6 +326,13 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-m
 .tour .tcard{position:fixed;width:min(370px,calc(100vw - 32px));background:var(--surface);border-radius:var(--r-l);padding:22px;display:grid;gap:12px}
 .tour .row{justify-content:space-between}
 
+/* The button folds to its icon where the side margin is too narrow for it. */
+@media (min-width:861px) and (max-width:1540px){
+  .insp-btn{right:10px;padding:0 13px}
+  [dir="rtl"] .insp-btn{left:10px}
+  .insp-btn:not(:hover,:focus-visible) span{display:none}
+  .foot{padding-block-end:112px}
+}
 @media (max-width:1020px){
   .kbtn span{display:none}
   .nav{margin-inline-start:10px}
@@ -343,10 +360,18 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-m
   .pro .c5,.pro .c7{grid-column:span 12}
   .ach{grid-template-columns:1fr 1fr}
   .sets{grid-template-columns:1fr}
-  .diff{grid-template-columns:1fr}
+  .insp-head{padding-inline:16px}
+  .insp-tabs{padding-inline:16px;gap:20px}
+  .insp-body{padding-inline:16px}
   .hm{display:none}
 }
 @media (max-width:520px){
+  .filters{display:grid;grid-template-columns:repeat(6,1fr)}
+  .field{grid-column:span 3;min-width:0}
+  .field:nth-child(3){grid-column:span 2}
+  .field:last-child{grid-column:span 4}
+  .field select{padding-inline:10px 30px!important;background-position:right 10px center!important}
+  [dir="rtl"] .field select{background-position:left 10px center!important}
   .card,.feature{padding:20px}
   .ach{grid-template-columns:1fr}
   .sims{grid-template-columns:1fr}

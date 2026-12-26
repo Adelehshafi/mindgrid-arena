@@ -95,8 +95,11 @@ const I18N = {
   s409:['Replay attack','ارسال دوبارهٔ امتیاز'],s422:['Forged score','امتیاز جعلی'],s429:['Request flood','سیل درخواست'],s401:['Expired session','نشست منقضی'],s503:['Leaderboard outage','قطعی جدول برترین‌ها'],
   m409:['Blocked. This match was already submitted.','رد شد. این بازی قبلاً ثبت شده است.'],m422:['Rejected. The replayed score did not match.','رد شد. امتیاز بازمحاسبه‌شده با ادعا یکی نبود.'],m429:['Slowed down. Too many submissions; retry in 30 seconds.','متوقف شد. درخواست زیاد بود؛ ۳۰ ثانیه بعد دوباره.'],m401:['Refused. The session token has expired.','پذیرفته نشد. نشست منقضی شده است.'],m503:['Live board is down. Showing the saved copy instead.','جدول زنده در دسترس نیست؛ نسخهٔ ذخیره‌شده نمایش داده می‌شود.'],
   logT:['Request log','گزارش درخواست‌ها'],logEmpty:['Play a game or run a test to see requests.','یک بازی یا آزمون اجرا کنید تا درخواست‌ها را ببینید.'],clearLog:['Clear log','پاک کردن گزارش'],
-  diffA:['Trusting the client versus checking the match','اعتماد به کاربر در برابر بررسی بازی'],diffAP:['On the left, anyone can post any score. On the right, the server rebuilds the score from the recorded answers.','در کد اول هر کسی می‌تواند هر امتیازی بفرستد. در کد دوم سرور امتیاز را از روی جواب‌های ثبت‌شده دوباره می‌سازد.'],
+  diffA:['Trusting the client versus checking the match','اعتماد به کاربر در برابر بررسی بازی'],diffAP:['In the first version, anyone can post any score. In the second, the server rebuilds the score from the recorded answers.','در کد اول هر کسی می‌تواند هر امتیازی بفرستد. در کد دوم سرور امتیاز را از روی جواب‌های ثبت‌شده دوباره می‌سازد.'],
   diffB:['Rendering player names','نمایش نام بازیکن‌ها'],diffBP:['A player name can contain code. Text nodes never run it.','نام بازیکن می‌تواند حاوی کد مخرب باشد؛ متن ساده هرگز اجرا نمی‌شود.'],
+  before:['Before (unsafe)','قبل (ناامن)'],after:['After (safe)','بعد (امن)'],
+  searchPh:['Search player name...','نام بازیکن را بنویسید...'],axisMax:['Highest: {n}','بیشترین: {n}'],axisMin:['Lowest: {n}','کمترین: {n}'],
+  roadNote:['Days 21–30 (optional): store review time for Cafe Bazaar, Myket and Google Play, extra mini-games and load-test tuning.','روز ۲۱ تا ۳۰ (اختیاری): زمان بررسی کافه‌بازار، مایکت و گوگل‌پلی، بازی‌های بیشتر و بهینه‌سازی پس از تست فشار.'],
   inDemo:['In this demo','در این نمونه'],inProd:['In production','نسخهٔ نهایی'],
   archT:['Which technology fits your game?','کدام فناوری برای بازی شما مناسب است؟'],archP:['For a brain game with scores, live matches and store releases, Flutter is the best starting point. Choose Unity only if the game needs 3D or physics.','برای بازی فکری با امتیازدهی، رقابت آنلاین و انتشار در کافه‌بازار و مایکت، فلاتر بهترین نقطهٔ شروع است. یونیتی وقتی لازم می‌شود که بازی سه‌بعدی باشد یا فیزیک داشته باشد.'],
   stackT:['Recommended backend','بک‌اند پیشنهادی'],stackA:['Client connects to an API gateway and WebSocket server, then an authoritative game engine, which writes to PostgreSQL and Redis.','کاربر به درگاه API و سرور WebSocket وصل می‌شود، سپس موتور بازی مرجع که در PostgreSQL و Redis ذخیره می‌کند.'],
@@ -120,12 +123,12 @@ const FIT = {
     ['تناسب با بازی فکری','خیلی خوب','بهترین','فقط برای گرافیک سنگین']]}
 };
 const ROAD = {
-  en:[['Days 1–14','Core game and anti-cheat','Approved design, rules and scoring, playable app, signed matches, server-side score replay.'],
-      ['Days 15–23','Live 1v1 and leaderboards','WebSocket matches, rating, daily challenge, leaderboards, friend invites.'],
-      ['Days 24–30','Admin, analytics and release','Admin panel for questions, players and reports, testing on real phones, store packages, full source code.']],
-  fa:[['روز ۱ تا ۱۴','هستهٔ بازی و ضدتقلب','تایید طرح، قوانین و امتیازدهی، اپلیکیشن قابل بازی، امضای بازی‌ها و محاسبهٔ دوبارهٔ امتیاز در سرور.'],
-      ['روز ۱۵ تا ۲۳','رقابت آنلاین و جدول برترین‌ها','بازی دونفرهٔ زنده، رتبه، چالش روزانه، جدول‌ها و دعوت دوستان.'],
-      ['روز ۲۴ تا ۳۰','پنل مدیریت، گزارش و انتشار','پنل سوال‌ها، کاربران و گزارش‌ها، تست روی گوشی واقعی، نسخهٔ فروشگاه‌ها و تحویل کامل سورس.']]
+  en:[['Days 1–10','Core gameplay and anti-cheat','Design sign-off, three playable modes, signed sessions, server-side replay and score checks.'],
+      ['Days 11–16','Online duel and leaderboard','Live 1v1 matchmaking, Elo rating, daily challenge, filtered leaderboards, friend invites.'],
+      ['Days 17–20','Testing, admin basics and delivery','Core admin panel, testing on real phones, source code handover, first version live.']],
+  fa:[['روز ۱ تا ۱۰','هستهٔ بازی و ضدتقلب','تایید طرح، سه بازی قابل اجرا، نشست‌های امضاشده و محاسبهٔ دوبارهٔ امتیاز در سرور.'],
+      ['روز ۱۱ تا ۱۶','رقابت آنلاین و جدول برترین‌ها','حریف‌یابی و بازی دونفرهٔ زنده، رتبهٔ Elo، چالش روزانه، جدول با فیلتر و دعوت دوستان.'],
+      ['روز ۱۷ تا ۲۰','تست، پنل مدیریت پایه و تحویل','بخش‌های اصلی پنل مدیریت، تست روی گوشی واقعی، تحویل سورس و انتشار نسخهٔ اول.']]
 };
 // 1 = running in this demo, 0 = part of the production build
 const CHECKS = {
